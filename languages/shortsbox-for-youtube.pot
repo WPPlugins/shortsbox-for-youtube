@@ -1,0 +1,102 @@
+# Copyright (C) 2026 Jigar Kahar
+# This file is distributed under the same license as the YouTube Shorts Showcase plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: ShortsBox for YouTube 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shortsbox-for-youtube\n"
+"Last-Translator: Jigar Kahar <https://profiles.wordpress.org/jigarkahar/>\n"
+"Language-Team: English (United States)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-24T02:00:00+00:00\n"
+"PO-Revision-Date: 2026-10-24T02:00:00+00:00\n"
+"X-Generator: WP-CLI 2.8.1\n"
+"X-Domain: shortsbox-for-youtube\n"
+
+#. Plugin Name of the plugin
+msgid "ShortsBox for YouTube"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/shortsbox-for-youtube/"
+msgstr ""
+
+#. Description of the plugin
+msgid "Display beautiful, responsive YouTube Shorts galleries and infinite carousels on any page with shortcode [youtube_shorts], lightbox popup player, filters, and channel sync."
+msgstr ""
+
+#. Author of the plugin
+msgid "Jigar Kahar"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://profiles.wordpress.org/jigarkahar/"
+msgstr ""
+
+#: includes/class-yt-shorts-cpt.php:31
+msgctxt "Post type general name"
+msgid "YouTube Shorts"
+msgstr ""
+
+#: includes/class-yt-shorts-cpt.php:32
+msgctxt "Post type singular name"
+msgid "YouTube Short"
+msgstr ""
+
+#: includes/class-yt-shorts-admin.php:25
+msgid "Shortcode Generator & Settings"
+msgstr ""
+
+#: includes/class-yt-shorts-admin.php:77
+msgid "Shortcode Builder"
+msgstr ""
+
+#: includes/class-yt-shorts-admin.php:81
+msgid "Ready-to-Use Presets"
+msgstr ""
+
+#: includes/class-yt-shorts-admin.php:85
+msgid "Attributes Reference"
+msgstr ""
+
+#: includes/class-yt-shorts-admin.php:89
+msgid "How to Use"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:87
+msgid "No YouTube Shorts found."
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:103
+#, php-format
+msgid "No YouTube Shorts found. Please <a href=\"%s\">add some shorts</a> in the dashboard, import demo shorts in Settings, or specify a channel in the shortcode (e.g. <code>[youtube_shorts channel=\"@WordPress\"]</code>)."
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:178
+msgid "Latest"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:179
+msgid "Popular"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:180
+msgid "Oldest"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:218
+msgid "Visit Channel"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:229
+msgid "Play Short"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:240
+msgid "Copy Link"
+msgstr ""
+
+#: includes/class-yt-shorts-shortcode.php:244
+msgid "Watch on YouTube"
+msgstr ""

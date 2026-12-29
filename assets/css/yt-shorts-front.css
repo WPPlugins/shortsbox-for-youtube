@@ -1,0 +1,947 @@
+/**
+ * YouTube Shorts Showcase - Front-End Styles
+ */
+
+:root {
+	--yt-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--yt-radius: 12px;
+	--yt-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+	--yt-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.yt-shorts-container {
+	font-family: var(--yt-font-family);
+	max-width: 100%;
+	margin: 24px auto;
+	box-sizing: border-box;
+	position: relative;
+	color: #0f0f0f;
+}
+
+.yt-shorts-container * {
+	box-sizing: border-box;
+}
+
+/* ----------------------------------------------------
+ * Showcase Header & Channel Link
+ * ---------------------------------------------------- */
+.yt-shorts-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 20px;
+	flex-wrap: wrap;
+}
+
+.yt-header-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.yt-header-title-static {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.yt-header-title {
+	font-size: 22px;
+	font-weight: 700;
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: #0f0f0f;
+	line-height: 1.25;
+}
+
+.yt-header-title-link {
+	text-decoration: none;
+	color: inherit;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	transition: color 0.2s ease;
+}
+
+.yt-header-title-link:hover .yt-header-title {
+	color: #ff0000;
+}
+
+.yt-header-yt-icon {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.yt-header-external-icon {
+	display: inline-flex;
+	align-items: center;
+	opacity: 0.45;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.yt-header-title-link:hover .yt-header-external-icon {
+	opacity: 1;
+	transform: translate(2px, -2px);
+}
+
+.yt-header-channel-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 16px;
+	border-radius: 20px;
+	background: #f2f2f2;
+	color: #0f0f0f;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 600;
+	transition: background-color 0.2s ease, transform 0.15s ease, color 0.15s ease;
+}
+
+.yt-header-channel-btn:hover {
+	background: #e5e5e5;
+	transform: scale(1.03);
+	color: #0f0f0f;
+}
+
+.theme-dark .yt-header-title {
+	color: #ffffff;
+}
+
+.theme-dark .yt-header-title-link:hover .yt-header-title {
+	color: #ff3333;
+}
+
+.theme-dark .yt-header-channel-btn {
+	background: #272727;
+	color: #ffffff;
+}
+
+.theme-dark .yt-header-channel-btn:hover {
+	background: #3f3f3f;
+	color: #ffffff;
+}
+
+/* ----------------------------------------------------
+ * Filter Tabs Bar (Matches Screenshot)
+ * ---------------------------------------------------- */
+.yt-shorts-filter-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 20px;
+	flex-wrap: wrap;
+}
+
+.yt-filter-btn {
+	background: #f2f2f2;
+	color: #0f0f0f;
+	border: none;
+	outline: none;
+	padding: 7px 16px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+	user-select: none;
+}
+
+.yt-filter-btn:hover {
+	background: #e5e5e5;
+}
+
+.yt-filter-btn:active {
+	transform: scale(0.97);
+}
+
+.yt-filter-btn.active {
+	background: #0f0f0f;
+	color: #ffffff;
+	font-weight: 600;
+}
+
+/* ----------------------------------------------------
+ * Video Cards Grid & Layout
+ * ---------------------------------------------------- */
+.yt-shorts-grid {
+	display: grid;
+	grid-template-columns: repeat(var(--yt-cols, 5), minmax(0, 1fr));
+	gap: var(--yt-gap, 16px);
+	width: 100%;
+	transition: opacity 0.25s ease;
+}
+
+.yt-shorts-grid.yt-animating {
+	opacity: 0.4;
+}
+
+/* Responsive Grid Breakpoints */
+@media (max-width: 1200px) {
+	.yt-shorts-grid {
+		grid-template-columns: repeat(min(var(--yt-cols, 5), 4), minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.yt-shorts-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.yt-shorts-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+}
+
+@media (max-width: 400px) {
+	.yt-shorts-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ----------------------------------------------------
+ * Single Short Card
+ * ---------------------------------------------------- */
+.yt-short-card {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	transition: transform 0.25s ease;
+}
+
+/* Poster / Video Cover (9:16 vertical format) */
+.yt-card-poster {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 9 / 16;
+	background: #111;
+	border-radius: var(--yt-radius);
+	overflow: hidden;
+	cursor: pointer;
+	box-shadow: var(--yt-card-shadow);
+	transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s ease;
+}
+
+.yt-card-poster:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--yt-card-hover-shadow);
+}
+
+.yt-poster-img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.4s ease;
+}
+
+.yt-card-poster:hover .yt-poster-img {
+	transform: scale(1.04);
+}
+
+/* Shorts Logo Badge (Top Left) */
+.yt-badge-shorts {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	width: 28px;
+	height: 28px;
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(4px);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 2;
+	pointer-events: none;
+	opacity: 0.9;
+	transition: opacity 0.2s ease;
+}
+
+.yt-card-poster:hover .yt-badge-shorts {
+	opacity: 1;
+}
+
+/* Dark Gradient & Play Button Overlay */
+.yt-poster-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.1) 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+	z-index: 3;
+}
+
+.yt-card-poster:hover .yt-poster-overlay {
+	opacity: 1;
+}
+
+.yt-play-btn-circle {
+	width: 52px;
+	height: 52px;
+	background: rgba(255, 0, 0, 0.92);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 16px rgba(255, 0, 0, 0.5);
+	transform: scale(0.85);
+	transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.yt-play-btn-circle svg {
+	margin-left: 3px;
+}
+
+.yt-card-poster:hover .yt-play-btn-circle {
+	transform: scale(1);
+}
+
+/* ----------------------------------------------------
+ * Card Footer: Title & 3-Dots Menu
+ * ---------------------------------------------------- */
+.yt-card-footer {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 10px;
+	padding: 0 2px;
+	position: relative;
+}
+
+.yt-card-title-wrap {
+	flex: 1;
+	min-width: 0;
+}
+
+.yt-card-title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #0f0f0f;
+	margin: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	word-break: break-word;
+	cursor: pointer;
+	transition: color 0.15s ease;
+}
+
+.yt-card-title:hover {
+	color: #d00;
+}
+
+/* 3-Dots Kebab Menu */
+.yt-card-menu-wrap {
+	position: relative;
+	flex-shrink: 0;
+}
+
+.yt-kebab-btn {
+	background: transparent;
+	border: none;
+	outline: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #606060;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.yt-kebab-btn:hover {
+	background: #e5e5e5;
+	color: #0f0f0f;
+}
+
+/* Dropdown Popup */
+.yt-kebab-dropdown {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	background: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+	padding: 6px 0;
+	min-width: 170px;
+	z-index: 1000;
+	display: none;
+	animation: ytFadeIn 0.15s ease;
+}
+
+.yt-kebab-dropdown.open {
+	display: block;
+}
+
+@keyframes ytFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.yt-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 9px 14px;
+	background: none;
+	border: none;
+	outline: none;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	color: #0f0f0f;
+	text-decoration: none;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.yt-menu-item svg {
+	flex-shrink: 0;
+	color: #606060;
+}
+
+.yt-menu-item:hover {
+	background: #f2f2f2;
+	color: #000000;
+}
+
+.yt-menu-item:hover svg {
+	color: #000000;
+}
+
+/* ----------------------------------------------------
+ * Carousel Mode
+ * ---------------------------------------------------- */
+.yt-shorts-container.layout-carousel {
+	position: relative;
+}
+
+.yt-shorts-carousel-track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	gap: var(--yt-gap, 16px);
+	padding-bottom: 8px;
+	scrollbar-width: none; /* Firefox */
+	-ms-overflow-style: none; /* IE/Edge */
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.yt-shorts-carousel-track::-webkit-scrollbar {
+	display: none; /* Chrome, Safari, Opera */
+}
+
+.yt-shorts-carousel-track:active,
+.yt-shorts-carousel-track.is-dragging {
+	cursor: grabbing;
+	scroll-snap-type: none; /* smoother drag without snap fighting */
+}
+
+/* When native scrollbar is explicitly requested */
+.yt-shorts-container[data-indicator="scrollbar"] .yt-shorts-carousel-track {
+	scrollbar-width: thin;
+	padding-bottom: 12px;
+}
+
+.yt-shorts-container[data-indicator="scrollbar"] .yt-shorts-carousel-track::-webkit-scrollbar {
+	display: block;
+	height: 6px;
+}
+
+.yt-shorts-container[data-indicator="scrollbar"] .yt-shorts-carousel-track::-webkit-scrollbar-thumb {
+	background: #cccccc;
+	border-radius: 3px;
+}
+
+.yt-shorts-carousel-track .yt-short-card {
+	flex: 0 0 calc((100% - (var(--yt-cols, 5) - 1) * var(--yt-gap, 16px)) / var(--yt-cols, 5));
+	min-width: 180px;
+	scroll-snap-align: start;
+}
+
+/* ----------------------------------------------------
+ * Carousel Dots / Pill Indicator (Recommended)
+ * ---------------------------------------------------- */
+.yt-carousel-dots {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 18px;
+	width: 100%;
+}
+
+.yt-carousel-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--yt-dot-inactive, #d4d4d4);
+	border: none;
+	outline: none;
+	padding: 0;
+	cursor: pointer;
+	position: relative;
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* Extended hit area for easy tapping on mobile/touch screens */
+.yt-carousel-dot::after {
+	content: '';
+	position: absolute;
+	top: -8px;
+	bottom: -8px;
+	left: -4px;
+	right: -4px;
+}
+
+.yt-carousel-dot:hover {
+	background: #a0a0a0;
+	transform: scale(1.15);
+}
+
+.yt-carousel-dot.active {
+	width: 24px;
+	background: var(--yt-dot-active, #ff0000);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 10px var(--yt-dot-active, rgba(255, 0, 0, 0.35));
+}
+
+.theme-dark .yt-carousel-dot {
+	background: var(--yt-dot-inactive, #3e3e3e);
+}
+
+.theme-dark .yt-carousel-dot:hover {
+	background: #6e6e6e;
+}
+
+.theme-dark .yt-carousel-dot.active {
+	background: var(--yt-dot-active, #ff0000);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 0 12px var(--yt-dot-active, rgba(255, 0, 0, 0.5));
+}
+
+/* ----------------------------------------------------
+ * Carousel Progress Line Indicator (Alternative)
+ * ---------------------------------------------------- */
+.yt-carousel-progress {
+	width: 160px;
+	height: 4px;
+	background: rgba(0, 0, 0, 0.08);
+	border-radius: 2px;
+	margin: 18px auto 0;
+	overflow: hidden;
+	position: relative;
+}
+
+.yt-carousel-progress-bar {
+	height: 100%;
+	background: var(--yt-dot-active, #ff0000);
+	border-radius: 2px;
+	width: 20%;
+	transition: width 0.15s ease, transform 0.15s ease;
+}
+
+.theme-dark .yt-carousel-progress {
+	background: rgba(255, 255, 255, 0.15);
+}
+
+.yt-carousel-nav {
+	position: absolute;
+	top: -42px;
+	right: 0;
+	display: flex;
+	gap: 8px;
+}
+
+.yt-carousel-prev,
+.yt-carousel-next {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: #f2f2f2;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: #0f0f0f;
+	transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.yt-carousel-prev:hover,
+.yt-carousel-next:hover {
+	background: #0f0f0f;
+	color: #fff;
+}
+
+/* ----------------------------------------------------
+ * Dark Theme Mode
+ * ---------------------------------------------------- */
+.yt-shorts-container.theme-dark {
+	color: #ffffff;
+}
+
+.yt-shorts-container.theme-dark .yt-filter-btn {
+	background: #272727;
+	color: #f1f1f1;
+}
+
+.yt-shorts-container.theme-dark .yt-filter-btn:hover {
+	background: #3f3f3f;
+}
+
+.yt-shorts-container.theme-dark .yt-filter-btn.active {
+	background: #ffffff;
+	color: #0f0f0f;
+}
+
+.yt-shorts-container.theme-dark .yt-card-title {
+	color: #f1f1f1;
+}
+
+.yt-shorts-container.theme-dark .yt-card-title:hover {
+	color: #ff4e4e;
+}
+
+.yt-shorts-container.theme-dark .yt-kebab-btn {
+	color: #aaaaaa;
+}
+
+.yt-shorts-container.theme-dark .yt-kebab-btn:hover {
+	background: #272727;
+	color: #ffffff;
+}
+
+.yt-shorts-container.theme-dark .yt-kebab-dropdown {
+	background: #212121;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.yt-shorts-container.theme-dark .yt-menu-item {
+	color: #f1f1f1;
+}
+
+.yt-shorts-container.theme-dark .yt-menu-item svg {
+	color: #aaaaaa;
+}
+
+.yt-shorts-container.theme-dark .yt-menu-item:hover {
+	background: #2f2f2f;
+	color: #ffffff;
+}
+
+/* ----------------------------------------------------
+ * Modal / Lightbox Video Player (9:16 vertical shorts)
+ * ---------------------------------------------------- */
+.yt-shorts-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.yt-shorts-modal.active {
+	opacity: 1;
+	visibility: visible;
+}
+
+.yt-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.88);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.yt-modal-content {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	padding: 20px;
+}
+
+.yt-modal-player-card {
+	width: 100%;
+	max-width: 410px;
+	height: min(88vh, 740px);
+	background: #000000;
+	border-radius: 18px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+	transform: scale(0.95);
+	transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.yt-shorts-modal.active .yt-modal-player-card {
+	transform: scale(1);
+}
+
+.yt-modal-iframe-holder {
+	width: 100%;
+	flex: 1;
+	background: #000;
+	position: relative;
+}
+
+.yt-modal-iframe-holder iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+.yt-modal-footer {
+	background: #111111;
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yt-modal-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: #ffffff;
+	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex: 1;
+}
+
+.yt-modal-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.yt-modal-copy-btn,
+.yt-modal-open-link {
+	background: rgba(255, 255, 255, 0.12);
+	border: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.yt-modal-copy-btn:hover,
+.yt-modal-open-link:hover {
+	background: rgba(255, 255, 255, 0.25);
+	transform: scale(1.08);
+}
+
+/* Modal Floating Controls */
+.yt-modal-close {
+	position: absolute;
+	top: 24px;
+	right: 24px;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	border: none;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 0.2s ease, transform 0.15s ease;
+	z-index: 10;
+}
+
+.yt-modal-close:hover {
+	background: rgba(255, 255, 255, 0.28);
+	transform: scale(1.1);
+}
+
+.yt-modal-nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	border: none;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background 0.2s ease, transform 0.15s ease;
+	z-index: 10;
+}
+
+.yt-modal-nav:hover {
+	background: rgba(255, 255, 255, 0.3);
+	transform: translateY(-50%) scale(1.1);
+}
+
+.yt-modal-prev {
+	left: 30px;
+}
+
+.yt-modal-next {
+	right: 30px;
+}
+
+@media (max-width: 600px) {
+	.yt-modal-nav {
+		display: none; /* Mobile can use swipe / modal gestures */
+	}
+	.yt-modal-player-card {
+		max-width: 100%;
+		height: 92vh;
+		border-radius: 12px;
+	}
+}
+
+/* ----------------------------------------------------
+ * Toast Notifications
+ * ---------------------------------------------------- */
+.yt-toast-notification {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	transform: translateX(-50%) translateY(30px);
+	background: rgba(15, 15, 15, 0.94);
+	backdrop-filter: blur(8px);
+	color: #ffffff;
+	padding: 10px 22px;
+	border-radius: 24px;
+	font-size: 14px;
+	font-weight: 500;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+	opacity: 0;
+	visibility: hidden;
+	transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+	z-index: 9999999;
+	pointer-events: none;
+}
+
+.yt-toast-notification.active {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* ----------------------------------------------------
+ * Infinite Scroll Loader & Sentinel
+ * ---------------------------------------------------- */
+.yt-infinite-scroll-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 20px 0 30px;
+	width: 100%;
+}
+
+.yt-infinite-sentinel {
+	width: 100%;
+	height: 10px;
+	pointer-events: none;
+}
+
+.yt-infinite-spinner {
+	display: inline-block;
+	padding: 12px;
+}
+
+.yt-spinner-ring {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	border: 3px solid rgba(0, 0, 0, 0.1);
+	border-top-color: #ff0000;
+	border-radius: 50%;
+	animation: ytSpinRing 0.75s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+.theme-dark .yt-spinner-ring {
+	border-color: rgba(255, 255, 255, 0.15);
+	border-top-color: #ff3333;
+}
+
+@keyframes ytSpinRing {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.yt-infinite-end {
+	color: #717171;
+	font-size: 13px;
+	font-weight: 500;
+	padding: 8px 16px;
+	background: #f2f2f2;
+	border-radius: 16px;
+}
+
+.theme-dark .yt-infinite-end {
+	background: #272727;
+	color: #aaaaaa;
+}
+
+.yt-card-new {
+	animation: ytCardSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ytCardSlideUp {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
